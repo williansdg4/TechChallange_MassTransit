@@ -1,0 +1,6 @@
+@ContactRegistration_HostAddress = http://localhost:5291
+
+GET {{ContactRegistration_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

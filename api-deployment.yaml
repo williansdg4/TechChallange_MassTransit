@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: contact-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: contact-api
+  template:
+    metadata:
+      labels:
+        app: contact-api
+    spec:
+      containers:
+        - name: contact-api
+          image: williansfreitas/contact-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080   # porta HTTP do container
+          env:
+            - name: ASPNETCORE_URLS
+              value: "http://+:8080;https://+:8443"   # faz o ASP.NET Core ouvir na porta 8080
+            - name: ConnectionStrings__DefaultConnection
+              value: "Server=sqlserver,1433;Database=TechChallenge;User Id=SA;Password=1q2w3e4r@#$;TrustServerCertificate=True"
+            - name: RabbitMqSettings__RabbitHostName
+              value: "rabbitmq"
+            - name: RabbitMqSettings__RabbitUsername
+              value: "guest"
+            - name: RabbitMqSettings__RabbitPassword
+              value: "guest"

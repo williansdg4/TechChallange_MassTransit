@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: contact-consumer-deployment
+  labels:
+    app: contact-consumer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: contact-consumer
+  template:
+    metadata:
+      labels:
+        app: contact-consumer
+    spec:
+      containers:
+        - name: contact-consumer
+          image: contact-consumer:latest   # imagem do seu worker/consumer
+          imagePullPolicy: Never           # pq a imagem está local
+          env:
+            - name: ConnectionStrings__Default
+              value: "Server=localhost,1433;Database=TechChallenge;User Id=SA;Password=1q2w3e4r@#$;TrustServerCertificate=True"
+            - name: RabbitMq__Host
+              value: "rabbitmq-service"
+            - name: RabbitMq__User
+              value: "guest"
+            - name: RabbitMq__Password
+              value: "guest"
